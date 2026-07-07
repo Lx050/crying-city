@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一个爱哭的城市：南京、巴别兽与三个附近</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#131b27; --night2:#182233; --ink:#eaeff5; --dim:#9aa7b8;
+    --neon:#f0bd58;            /* 街灯暖黄 */
+    --neon-soft:#d4a851;
+    --rain:#a3c6e2;            /* 雨光蓝 */
+    --metro:#2fb98d;           /* 南京地铁绿 */
+    --line:#2e3a50; --card:#1b2534; --glass:rgba(27,37,52,.8);
+    --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --disp:"ZCOOL QingKe HuangYou","Noto Serif SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 480px at 78% -60px, rgba(232,176,75,.10), transparent 62%),
+      radial-gradient(900px 700px at -10% 30%, rgba(143,182,212,.06), transparent 58%),
+      linear-gradient(180deg,#0a0f16, var(--night) 30%, #0d1420 100%);
+    color:var(--ink); font-family:var(--serif); font-size:17.5px; line-height:2.05;
+    min-height:100vh;
+  }
+  /* ====== 雨 ====== */
+  .rain-layer{position:fixed; inset:-10% 0 0 0; pointer-events:none; z-index:1; opacity:.3}
+  .rain-layer i{
+    position:absolute; top:-12%; width:1px; height:11vh;
+    background:linear-gradient(180deg, transparent, rgba(143,182,212,.55));
+    animation:fall linear infinite;
+  }
+  @keyframes fall{ to{ transform:translateY(125vh) } }
+  /* 玻璃上的雨珠微光 */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.14;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .6 0 0 0 0 .75 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:#2c405a; color:#f2e9d6}
+
+  .wrap{max-width:840px; margin:0 auto; padding:0 28px 140px; position:relative; z-index:5}
+
+  /* ================= 封面 ================= */
+  .cover{position:relative; padding:96px 0 64px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:14px;
+    font-size:12.5px; letter-spacing:.42em; color:var(--dim);
+    animation:rise .9s .1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .kicker::before{content:""; width:44px; height:1px; background:var(--neon)}
+  h1{
+    margin-top:34px; font-weight:900; font-size:clamp(44px,8vw,82px);
+    line-height:1.24; letter-spacing:.05em; color:#f3f6fa;
+    text-shadow:0 0 42px rgba(232,176,75,.16);
+    animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) both;
+  }
+  h1 .cry{
+    color:var(--rain); position:relative; display:inline-block;
+    text-shadow:0 0 30px rgba(143,182,212,.35);
+  }
+  h1 .cry::after{ /* 一滴泪 */
+    content:""; position:absolute; right:14%; bottom:-15px; width:7px; height:10px;
+    background:var(--rain); opacity:0;
+    border-radius:50% 50% 58% 58% / 30% 30% 70% 70%;
+    box-shadow:0 0 8px rgba(163,198,226,.6);
+    animation:drip 3.4s 1.8s ease-in infinite;
+  }
+  @keyframes drip{0%,58%{opacity:0; transform:translateY(-4px) scale(.5)} 68%{opacity:.9; transform:none} 100%{opacity:0; transform:translateY(30px) scaleY(1.25)}}
+  .cover .sub{
+    margin-top:26px; color:#b3bfce; font-size:16px; letter-spacing:.12em;
+    animation:rise 1s .4s both;
+  }
+  .cover .sub b{color:var(--neon)}
+  /* 城市天际线（SVG 剪影 + 街灯余晖） */
+  .skyline{
+    position:absolute; left:-28px; right:-28px; bottom:-2px; height:110px; pointer-events:none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 110' preserveAspectRatio='none'%3E%3Cpath d='M0 110V72h28V54h20v18h26V38h34v34h22V60h30v12h24V26h12V14h10v12h12v46h30V50h26v22h20V34h38v38h24V58h30v14h22V30h14V18h12v12h14v42h28V56h24v16h26V44h32v28h22V62h28v10h24V36h34v36h26V54h20v18h28v38z' fill='%23090e16'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+    filter:drop-shadow(0 -6px 30px rgba(240,189,88,.10));
+    opacity:.85;
+  }
+  /* 站牌（仿南京地铁制式：绿底白字白描边） */
+  .station{
+    position:absolute; right:0; top:96px;
+    background:#0f8f6c; border:2px solid #f2fffa; border-radius:10px;
+    padding:12px 20px 10px; text-align:center;
+    box-shadow:0 14px 44px rgba(0,0,0,.5), 0 0 0 4px rgba(15,143,108,.28);
+    animation:rise 1.1s .6s both;
+  }
+  .station .en{font-size:10px; letter-spacing:.22em; color:#d9f6ec; text-transform:uppercase; margin-top:4px}
+  .station .zh{font-family:var(--serif); font-weight:900; font-size:25px; letter-spacing:.14em; color:#fff; vertical-align:middle}
+  .station .no{
+    display:inline-grid; place-items:center; margin-right:10px; vertical-align:middle;
+    width:25px; height:25px; border-radius:50%; background:#fff;
+    color:#0f8f6c; font-size:11.5px; font-weight:700; font-family:var(--serif);
+  }
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:54px; margin-bottom:36px; animation:rise 1s .75s both}
+  .stat{
+    background:var(--glass); border:1px solid var(--line); padding:18px 16px 14px;
+    border-radius:4px; backdrop-filter:blur(4px); position:relative; overflow:hidden;
+  }
+  .stat::before{content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,var(--neon),transparent)}
+  .stat b{display:block; font-size:30px; font-weight:900; color:var(--neon); letter-spacing:.02em}
+  .stat span{font-size:12px; color:var(--dim); letter-spacing:.16em}
+  @keyframes rise{from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:none}}
+
+  /* ================= 线路图 ================= */
+  .route{
+    margin:40px 0 26px; padding:32px 30px 38px; background:var(--card);
+    border:1px solid var(--line); border-radius:6px; overflow-x:auto;
+  }
+  .route .rt{font-size:11.5px; letter-spacing:.4em; color:var(--dim); margin-bottom:30px}
+  .route .rt b{color:var(--metro); letter-spacing:.1em}
+  .rail{display:flex; min-width:620px; position:relative; padding:0 8px}
+  .rail::before{
+    content:""; position:absolute; top:10px; left:0; right:0; height:4px; border-radius:4px;
+    background:linear-gradient(90deg,#1b3d33, var(--metro) 20%, var(--metro) 85%, #1b3d33);
+    box-shadow:0 0 18px rgba(38,161,122,.35);
+  }
+  .stop{flex:1; position:relative; padding-top:30px; text-align:center}
+  .stop::before{
+    content:""; position:absolute; top:3px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:#0c1118; border:3px solid var(--metro);
+  }
+  .stop.origin::before{border-color:var(--dim)}
+  .stop.end::before{background:var(--neon); border-color:var(--neon); box-shadow:0 0 14px rgba(232,176,75,.6)}
+  .stop b{display:block; font-family:var(--disp); font-size:17px; letter-spacing:.12em; color:#e8edf3}
+  .stop span{font-size:11px; color:var(--dim); letter-spacing:.08em}
+  .stop em{display:block; font-style:normal; font-size:11.5px; color:var(--metro); margin-top:2px}
+  .stop.end em{color:var(--neon)}
+
+  /* ================= 目录 ================= */
+  nav{
+    margin:0 0 40px; padding:32px 36px; background:var(--glass);
+    border:1px solid var(--line); border-radius:6px; backdrop-filter:blur(4px);
+  }
+  nav .nt{font-size:11.5px; letter-spacing:.4em; color:var(--dim); margin-bottom:16px}
+  nav ol{list-style:none; columns:2; column-gap:48px}
+  nav li{padding:5px 0; font-size:15.5px; break-inside:avoid}
+  nav li a{color:var(--ink); text-decoration:none; display:flex; align-items:baseline; gap:12px}
+  nav li a:hover .no{color:var(--neon); text-shadow:0 0 12px rgba(232,176,75,.7)}
+  nav li .no{font-family:var(--disp); color:var(--metro); font-size:13px; min-width:2.2em; letter-spacing:.1em; transition:.25s}
+  nav li .dots{flex:1; border-bottom:1px dotted var(--line); transform:translateY(-4px)}
+
+  /* ================= 章节 ================= */
+  section{margin-top:96px}
+  h2{
+    display:flex; align-items:baseline; gap:18px;
+    font-size:25px; font-weight:900; letter-spacing:.07em; color:#f0f4f8;
+    padding-bottom:16px; margin-bottom:30px; border-bottom:1px solid var(--line); position:relative;
+  }
+  h2::after{content:""; position:absolute; bottom:-1px; left:0; width:72px; height:2px;
+    background:linear-gradient(90deg,var(--neon),transparent)}
+  h2 .no{font-family:var(--disp); font-weight:400; font-size:15px; color:var(--metro); letter-spacing:.22em}
+  p{margin:0 0 22px; text-align:justify}
+
+  /* 车票式对话卡 */
+  .chat{
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    margin:30px 0; padding:20px 26px 16px; font-size:15.5px; line-height:1.95;
+    position:relative; box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  .chat::before{
+    content:"现场记录"; position:absolute; top:-11px; left:18px;
+    font-size:11px; letter-spacing:.3em; color:var(--neon);
+    background:var(--night); padding:0 10px; border:1px solid var(--line); border-radius:3px;
+  }
+  .chat .t{color:var(--dim); font-size:12.5px; letter-spacing:.1em; margin-bottom:8px}
+  .chat div{margin:3px 0}
+  .chat .me{color:#f4dca4; padding-left:14px; border-left:2px solid rgba(240,189,88,.55)}
+  .chat .other{color:#bcdaf0; padding-left:14px; border-left:2px solid rgba(163,198,226,.5)}
+  em.note{
+    display:block; font-style:normal; margin-top:16px; padding-top:12px;
+    border-top:1px dashed var(--line); font-size:14.5px; line-height:1.9; color:#aab6c6;
+  }
+  em.note::before{content:"◈ "; color:var(--metro)}
+
+  /* 雨玻璃引文 */
+  blockquote{
+    margin:38px 0; padding:28px 32px; border-radius:6px;
+    background:linear-gradient(165deg, rgba(143,182,212,.08), rgba(19,27,40,.9));
+    border:1px solid #24384c; border-left:4px solid var(--rain);
+    font-size:19px; line-height:2.15; color:#dee8f2; letter-spacing:.03em;
+    box-shadow:inset 0 0 60px rgba(143,182,212,.05);
+  }
+  blockquote.gold{border-left-color:var(--neon); color:#eedfbf;
+    background:linear-gradient(165deg, rgba(232,176,75,.08), rgba(19,27,40,.92));
+    border-color:#3a3220}
+  /* 雨滴诗 */
+  .rainpoem{
+    margin:44px auto; text-align:center; font-family:var(--disp);
+    font-size:clamp(24px,4.4vw,34px); letter-spacing:.3em; line-height:2.3; color:#d6e6f5;
+    text-shadow:0 0 26px rgba(143,182,212,.35);
+  }
+  .rainpoem small{display:block; font-family:var(--serif); font-size:13px; color:var(--dim); letter-spacing:.2em; margin-top:8px}
+
+  /* 凝结核水晶 */
+  .crystal{
+    margin:46px auto; width:min(560px,100%); padding:40px 34px 36px; text-align:center;
+    background:radial-gradient(closest-side, rgba(232,176,75,.10), transparent 75%), var(--card);
+    border:1px solid #3a3220; border-radius:8px; position:relative;
+  }
+  .crystal .gem{
+    width:20px; height:20px; margin:0 auto 22px; transform:rotate(45deg);
+    background:linear-gradient(135deg,#f4d489,var(--neon) 55%,#8a6420);
+    box-shadow:0 0 24px rgba(232,176,75,.75), 0 0 90px rgba(232,176,75,.3);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(232,176,75,.6),0 0 70px rgba(232,176,75,.22)} 50%{box-shadow:0 0 30px rgba(232,176,75,.95),0 0 130px rgba(232,176,75,.4)}}
+  .crystal p{margin:0; font-size:18.5px; line-height:2.15; color:#e3d4b4; text-align:center}
+
+  .fin{
+    margin-top:110px; padding:30px 0 0; border-top:1px solid var(--line);
+    color:var(--dim); font-size:13.5px; line-height:2.1; position:relative;
+  }
+  .fin::before{
+    content:"终点站"; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--night); padding:0 16px; font-family:var(--disp);
+    color:var(--metro); font-size:14px; letter-spacing:.4em;
+  }
+
+  .rv{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1; transform:none}
+
+  @media (max-width:720px){
+    .station{position:static; display:inline-block; margin-top:36px; transform:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    nav ol{columns:1}
+    .cover{min-height:auto}
+  }
+</style>
+</head>
+<body>
+<div class="rain-layer" id="rain"></div>
+<div class="wrap">
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="kicker">LX ARCHIVE · 城市卷 第一篇</div>
+  <h1>一个<span class="cry">爱哭</span>的城市</h1>
+  <div class="sub">南京、巴别兽与三个附近<br><b>2024.06.28</b> —— <b>2026.06.17</b> · 每次来都在下雨</div>
+
+  <aside class="station">
+    <span class="no">S2</span><span class="zh">苜蓿园</span>
+    <div class="en">MUXUYUAN · NANJING METRO</div>
+  </aside>
+
+  <div class="stats">
+    <div class="stat"><b>3 次</b><span>南京之行</span></div>
+    <div class="stat"><b>1/10</b><span>模法黑客松入选率</span></div>
+    <div class="stat"><b>1 枚</b><span>由此诞生的代号</span></div>
+    <div class="stat"><b>3 盒</b><span>逆流而上的绿豆糕</span></div>
+  </div>
+  <div class="skyline"></div>
+</header>
+
+<!-- ================= 线路图 ================= -->
+<div class="route rv">
+  <div class="rt">ROUTE MAP · <b>宁行线</b> 西安 ⇄ 南京 · 全程三站</div>
+  <div class="rail">
+    <div class="stop origin"><b>西安</b><span>始发</span><em>固定的形状</em></div>
+    <div class="stop"><b>第一站</b><span>2026.01 模法黑客松</span><em>没有人知道我是谁</em></div>
+    <div class="stop"><b>第二站</b><span>2026.03 巴别兽路演</span><em>不是队员也要去</em></div>
+    <div class="stop"><b>第三站</b><span>2026.05 南客松</span><em>与南京因果圆满</em></div>
+    <div class="stop end"><b>凝结核</b><span>2026.07</span><em>一枚代号的出生</em></div>
+  </div>
+</div>
+
+<!-- ================= 目录 ================= -->
+<nav class="rv">
+  <div class="nt">READING MAP</div>
+  <ol>
+    <li><a href="#c1"><span class="no">01</span>伏笔：第一志愿<span class="dots"></span></a></li>
+    <li><a href="#c2"><span class="no">02</span>心潮澎湃啊🌊<span class="dots"></span></a></li>
+    <li><a href="#c3"><span class="no">03</span>牛首山：一个人的前夜<span class="dots"></span></a></li>
+    <li><a href="#c4"><span class="no">04</span>这里没有人知道我是谁<span class="dots"></span></a></li>
+    <li><a href="#c5"><span class="no">05</span>巴别兽：一群人的名字<span class="dots"></span></a></li>
+    <li><a href="#c6"><span class="no">06</span>第二次去：不是队员也要去<span class="dots"></span></a></li>
+    <li><a href="#c7"><span class="no">07</span>盛宴之后，泪流满面<span class="dots"></span></a></li>
+    <li><a href="#c8"><span class="no">08</span>凝结核：一枚代号的出生<span class="dots"></span></a></li>
+    <li><a href="#c9"><span class="no">09</span>三个附近<span class="dots"></span></a></li>
+    <li><a href="#c10"><span class="no">10</span>帐篷、青旅与美龄宫<span class="dots"></span></a></li>
+    <li><a href="#c11"><span class="no">11</span>绿豆糕逆流而上<span class="dots"></span></a></li>
+  </ol>
+</nav>
+
+<!-- ================= 正文 ================= -->
+<section id="c1" class="rv">
+  <h2><span class="no">第 01 站</span>伏笔：第一志愿</h2>
+  <p>这个故事的第一条记录，比南京之行早了一年半。2024 年 6 月 28 日，高考志愿：他的第一志愿是南京邮电大学——「南京邮电专业好且不怕调剂」。</p>
+  <p>他最终没有去成南京，去了西安。命运把这张票退了回来，但没有注销。一年半以后，南京用另一种方式把他叫了过去。</p>
+</section>
+
+<section id="c2" class="rv">
+  <h2><span class="no">第 02 站</span>心潮澎湃啊🌊</h2>
+  <div class="chat">
+    <div class="t">2026-01-26</div>
+    <div class="other">行知：梁博星同学，恭喜你入选模法黑客松s2模法师，明天会发出正式邀请函哦</div>
+    <div class="me">我：心潮澎湃啊🌊</div>
+    <em class="note">行知说，入选率是十分之一。第二天他确认出席，回了五个字：「行知哥，南京见」。</em>
+  </div>
+  <p>接下来是一个大一学生第一次独自远行的全部琐碎：和工作人员霖霖对接交通报销、保险、住宿，发现「比赛住宿只覆盖 1 月 31 日和 2 月 1 日」，自己问：「也就是30号和2号我需自己定房间？」；给朋友发消息：「陈总，南京有啥好玩的嘞」。他后来在演讲里管这类事叫「实操必须在现实中完成」——「像创业或黑客松这类经历会捅破认知窗户」。</p>
+</section>
+
+<section id="c3" class="rv">
+  <h2><span class="no">第 03 站</span>牛首山：一个人的前夜</h2>
+  <div class="chat">
+    <div class="t">2026-01-30 · 比赛前一天，独自游牛首山</div>
+    <div class="me">我：牛首山</div>
+    <div class="me">我：有点害怕</div>
+    <div class="me">我：好长一段山路</div>
+    <em class="note">档案里极少出现「害怕」这个词。傍晚的山路上，一个十九岁的人第一次承认了它——对着手机，对着远方的人。</em>
+  </div>
+</section>
+
+<section id="c4" class="rv">
+  <h2><span class="no">第 04 站</span>这里没有人知道我是谁</h2>
+  <p>1 月 31 日，比赛开场。他后来在朋友圈和笔记里反复回到这一刻：</p>
+  <blockquote>到的时候不认识任何人。坐在会场角落，听别人介绍自己，我忽然意识到一件事——这里没有人知道我是谁。在西安，我是某种固定的形状：说话的方式，开口前的迟疑，某种已被周围人默认的性格。但南京不知道这些。</blockquote>
+  <blockquote>那一刻我第一次感受到一种很奇怪的自由。不是说我突然变成了另一个人，而是说，那些原本包裹着我的默认、惯性和路径依赖，突然松了一下。</blockquote>
+  <p>也是在这个会场，他认识了一串后来反复出现的名字。一个人走过来自我介绍：「我是南农李栋」。他回了六个字：「梁博星 西北大」。</p>
+</section>
+
+<section id="c5" class="rv">
+  <h2><span class="no">第 05 站</span>巴别兽：一群人的名字</h2>
+  <p>巴别塔是人类因语言不通而造不完的塔；巴别兽是一群语言不同的人——农学的、电信的、文科的、写代码的——凑在一起把东西真的造出来。这个团队的花名册，散落在此后半年的对话里：</p>
+  <p><b>李栋</b>，南农，后来喊他「星哥」「博星」「哥」，把他拉进一个又一个比赛群；<b>谭朗</b>，「我现在是咱们这个petalk的主要技术开发」；<b>周杭</b>，「我是群聊『宠言PeTalk夺冠小队』的小番茄」「对了s2黑客松我们见过的」「我当时在前台负责签到hh」；还有行知，那个发来邀请函、后来被他「一下子猜出了 MBTI 和星座」的组织者。</p>
+  <div class="chat">
+    <div class="t">2026-02-04 · 赛后</div>
+    <div class="me">我：认识了很多新朋友，来就对了！</div>
+    <em class="note">六个月后他向别人总结这段经历：「参加过抖音创变者决赛，南京模法黑客松，在做ai标书的项目」。简历上是一行字，档案里是一群人。</em>
+  </div>
+</section>
+
+<section id="c6" class="rv">
+  <h2><span class="no">第 06 站</span>第二次去：不是队员也要去</h2>
+  <p>三月中旬，巴别兽的项目要在南京路演。他不是正式队员。</p>
+  <div class="chat">
+    <div class="t">2026-03-19</div>
+    <div class="me">我(manifold)：去看看</div>
+    <div class="me"><span style="color:var(--dim);font-size:12.5px">（档案记录：主要为了感受氛围、见世面；他不是正式队员）</span></div>
+    <div class="me">我：我打算明晚过来</div>
+    <em class="note">为一场不属于自己的路演，坐一晚上车横穿半个中国。</em>
+  </div>
+  <p>3 月 21 日清晨：「我在苜蓿园地铁下面」。会场里他给团队打杂——李栋托他去拍别的项目，他去了，回来汇报：「哥，一转眼跟丢了」。他问周杭：「姐，咱们在哪合照呀？」；第二天在现场记下别人的项目：「复旦 智能机器人 大一 刘雨谦」。</p>
+  <div class="chat">
+    <div class="t">2026-03-22 · 周杭对他的评价</div>
+    <div class="other">周杭：星哥 你虽然年龄小 但是很沉稳</div>
+    <div class="other">周杭：看到了很多值得我学习的好的特质(✧∀✧)</div>
+    <em class="note">在西安，沉稳是他被默认的「固定形状」；在南京，同样的品质被当作礼物重新递还给他。</em>
+  </div>
+</section>
+
+<section id="c7" class="rv">
+  <h2><span class="no">第 07 站</span>盛宴之后，泪流满面</h2>
+  <div class="chat">
+    <div class="t">2026-03-23 · 离开南京</div>
+    <div class="me">我：走了</div>
+    <div class="me">我：下次不是西安，就是真的逛金陵了[OK]</div>
+    <em class="note">同一天他在朋友圈只写了十六个字。对人说话用[OK]收尾，对世界说话用泪流满面——两个账号，两种诚实。</em>
+  </div>
+  <div class="rainpoem">
+    心中猛虎，细嗅蔷薇<br>盛宴之后，泪流满面
+    <small>—— manifold 朋友圈 · 2026-03-23</small>
+  </div>
+  <p>两天后，周杭分享给他一篇文章。他回：「谢谢你呀，看过后我立马决定：清明回家！」然后从 10:28 写到 11:00，写完一篇东西直接发给她——「也就是看到你的消息开始书写，一写到底」。四月，两人一起听同一期节目，他说：「有种天涯共此时的感觉」「哈哈，妙不可言」。</p>
+</section>
+
+<section id="c8" class="rv">
+  <h2><span class="no">第 08 站</span>凝结核：一枚代号的出生</h2>
+  <p>3 月 23 日的 manifold 朋友圈里，还有另一段话。当时没有人知道，它会在三个多月后成为一个数字灵魂工程的代号：</p>
+  <div class="crystal">
+    <div class="gem"></div>
+    <p>「南京在我认知里留下了一个锚点，虚的，但真实存在。像化学里的凝结核——那块微小的晶体，是之后所有生长的起点。我偶尔想到那座城市，会用那段时间的视角来看眼前的事，像用一把外来的尺子重新量了量原来以为熟悉的东西。」</p>
+  </div>
+  <p>「凝结核」——一个化学名词，被用来安放一座城市。后来当他把六年的数字痕迹交给 AI、问出「你能不能成为我」时，三位互不知情的评审都把这个词排在代号候选的第一位。一个人格文件的名字，出生在南京。</p>
+</section>
+
+<section id="c9" class="rv">
+  <h2><span class="no">第 09 站</span>三个附近</h2>
+  <p>四月，他把南京写进了一篇讲稿，给这段经历起了一个费孝通式的名字——「三个附近」：</p>
+  <blockquote>第一个，叫遥远的附近。费孝通讲「差序格局」，说每个人都是以自己为圆心，一圈一圈向外展开……南京本来离我很远，但当我真正走进去之后，它就不再只是「远方」了，它开始影响我，开始改变我，开始在我身上留下痕迹。这个时候，远方就变成了一种「附近」。</blockquote>
+  <blockquote>第二个，叫附近的附近。真正有意思的，不是在外地的时候，而是在你回来之后。我回到西安以后，南京并没有结束。它在我的认知里留下了一个锚点……我开始不自觉地带着那段经历的视角，重新看原来很熟悉的生活。你会重新看学校，重新看自己，重新看人与人之间的关系，也重新看「我到底想成为什么样的人」。</blockquote>
+  <p>一次黑客松，就这样被他消化成了方法论。这是他处理一切经历的方式：先去，再写，最后长出概念。</p>
+</section>
+
+<section id="c10" class="rv">
+  <h2><span class="no">第 10 站</span>第三次去：帐篷、青旅与美龄宫</h2>
+  <p>四月，李栋提到知识产权黑客松，他秒回：「我去，这得搞」。组队分工在四月十八日定下：「软件你和谭朗」「产品我来讲故事」。项目叫「锦城智护」——AI 审专利，UI 里他坚持要「往江苏南京的文化上面靠，比如说非遗啥的」。他对别人坦白得很彻底：「其实我是想借这个机会来南京玩的（」。</p>
+  <div class="chat">
+    <div class="t">2026-04-28 → 04-30 · 第三次出发</div>
+    <div class="me">我：我将带上一个小帐篷露宿街头</div>
+    <div class="me"><span style="color:var(--dim);font-size:12.5px">（实际：南京青旅，23:23 到达）</span>我：a01上</div>
+    <div class="me">我：好的好的，6点见，我已经到这个商场了</div>
+    <em class="note">嘴上是帐篷，脚下是青旅 A01 上铺。五一凌晨的金陵天地，和李栋约了六点见。</em>
+  </div>
+  <p>就是在这次旅途里，他给这座城市留下了那句定义：</p>
+  <div class="rainpoem">
+    南京<br>一个爱哭的城市<br>每次来都在下雨
+  </div>
+  <p>比赛结束后他一个人补完了两年前欠下的行程。5 月 4 日，美龄宫、音乐台、梧桐大道、玄武湖——「对南京的第一次印象是在一部小说中描述的美龄宫……回想来要去的意愿并不是对历史的追寻，而是对那段印象的一种眷念」。走完这一天，他写下：</p>
+  <blockquote class="gold">行文至此，与南京因果圆满，<br>5月4日，晴，于南京玄武湖畔<br>还有就是，这里好大，还没走完[发抖]</blockquote>
+  <p>注意天气：<b>晴</b>。爱哭的城市在告别这天没有下雨。他甚至有了自己的据点——「南大鼓楼附近的阿sir咖啡也很权威，很有故事，我经常去蹭[旺柴]」。「经常」二字，是一个城市变成附近的最终证据。</p>
+</section>
+
+<section id="c11" class="rv">
+  <h2><span class="no">终点站</span>绿豆糕逆流而上</h2>
+  <div class="chat">
+    <div class="t">2026-06-17 · 西安</div>
+    <div class="me">我：这是学校今天刚出炉的绿豆糕，往南京寄 3 盒去[社会社会]</div>
+    <div class="me">我：哈哈，交给谭郎哥啦[奸笑][奸笑]</div>
+    <div class="me">我：郎哥在吗，咱们巴别兽都有谁呀[旺柴][旺柴]</div>
+    <div class="me">我：好的 好的 让我送个礼[旺柴][旺柴]</div>
+    <div class="me">我：名字地址啥的</div>
+    <em class="note">故事结束在这里。五个月前，他坐在南京的会场角落，「不认识任何人」；五个月后，他在西安排队买刚出炉的绿豆糕，往南京寄三盒，挨个问「咱们巴别兽都有谁呀」——要给每一个人送到。</em>
+  </div>
+  <p>从「这里没有人知道我是谁」到「咱们巴别兽都有谁呀」——两个问句之间，隔着三次南京、一场雨、一枚代号和一个方法论。那张 2024 年退回来的去南京的票，最终还是被他自己补上了：不是作为考生，而是作为巴别兽的一员，作为「产品我来讲故事」的那个人。</p>
+  <blockquote class="gold">凝结核是这样工作的：一块微小的晶体落进过饱和的溶液，之后所有的生长，都从它开始。<br>对他来说，那块晶体落下的地方，叫南京。</blockquote>
+</section>
+
+<div class="fin rv">
+  本文全部引文出自真实聊天档案、朋友圈导出与得到笔记（南京相关记录 53 条、黑客松 111 条、李栋 19 条、周杭 15 条、行知 5 条、巴别兽 3 条），未作改写；错字与表情保留原样。<br>
+  解读部分为叙述者基于档案的推断，存疑处以原文为准。<br>
+  LX ARCHIVE · 城市卷第一篇 · 2026-07-06 整理
+</div>
+
+</div>
+<script>
+  // 生成雨丝
+  const rain = document.getElementById('rain');
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement('i');
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.animationDuration = (0.9 + Math.random() * 1.4) + 's';
+    d.style.animationDelay = (Math.random() * 3) + 's';
+    d.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    d.style.height = (7 + Math.random() * 9) + 'vh';
+    rain.appendChild(d);
+  }
+  // 滚动显现
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
