@@ -4,276 +4,317 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>一个爱哭的城市：南京、巴别兽与三个附近</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#172f30">
+<link rel="preload" href="ning-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="sycamore-05.webp" as="image">
 <style>
-  :root{
-    --night:#131b27; --night2:#182233; --ink:#eaeff5; --dim:#9aa7b8;
-    --neon:#f0bd58;            /* 街灯暖黄 */
-    --neon-soft:#d4a851;
-    --rain:#a3c6e2;            /* 雨光蓝 */
-    --metro:#2fb98d;           /* 南京地铁绿 */
-    --line:#2e3a50; --card:#1b2534; --glass:rgba(27,37,52,.8);
-    --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
-    --disp:"ZCOOL QingKe HuangYou","Noto Serif SC",sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(1100px 480px at 78% -60px, rgba(232,176,75,.10), transparent 62%),
-      radial-gradient(900px 700px at -10% 30%, rgba(143,182,212,.06), transparent 58%),
-      linear-gradient(180deg,#0a0f16, var(--night) 30%, #0d1420 100%);
-    color:var(--ink); font-family:var(--serif); font-size:17.5px; line-height:2.05;
-    min-height:100vh;
-  }
-  /* ====== 雨 ====== */
-  .rain-layer{position:fixed; inset:-10% 0 0 0; pointer-events:none; z-index:1; opacity:.3}
-  .rain-layer i{
-    position:absolute; top:-12%; width:1px; height:11vh;
-    background:linear-gradient(180deg, transparent, rgba(143,182,212,.55));
-    animation:fall linear infinite;
-  }
-  @keyframes fall{ to{ transform:translateY(125vh) } }
-  /* 玻璃上的雨珠微光 */
-  body::after{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.14;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .6 0 0 0 0 .75 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  ::selection{background:#2c405a; color:#f2e9d6}
+/* A rain-bound city, in three visits. The document itself remains the score. */
+@font-face{font-family:Ning;src:url("ning-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Ning;src:url("ning-bold.woff") format("woff");font-weight:700 900;font-display:swap}
+:root{
+  --serif:"Ning","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --cream:#fff6de;--ink:#203639;--dim:#4c6464;--brick:#994024;--line:rgba(37,70,71,.24);
+  --margin:clamp(22px,7.3vw,150px);--body:min(100% - 44px,38em); --dry:0;
+  color-scheme:light;scroll-behavior:smooth;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#e8edeb;color:var(--ink);font:clamp(17px,1.42vw,19.5px)/2.06 var(--serif);
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button{touch-action:manipulation}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+#still[hidden]{display:none}
+::selection{background:#a23c25;color:#fff}
+.ico{width:1.24em;height:1.24em;flex:none}
+.skip{position:absolute;z-index:9;left:1em;top:.5em;background:#f3efe7;color:#203639;padding:.4em 1em;transform:translateY(-180%)}
+.skip:focus{transform:none}
+.illustration{position:relative;overflow:hidden;isolation:isolate;background:#193133}
+.illustration img,.illustration canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.illustration canvas{z-index:1}
+.cover{
+  min-height:630px;height:96vh;height:96svh;max-height:1100px;position:relative;
+  color:var(--cream);display:flex;flex-flow:column;justify-content:space-between;isolation:isolate;
+  padding:clamp(22px,5.4vh,76px) var(--margin) clamp(28px,6.7vh,86px);
+  background:#142e31;text-shadow:0 1px 12px #1021227a;
+}
+.street{position:absolute;inset:0;z-index:-1}
+.street img{object-position:71% 65%}
+.street:after,.forest:after,.train:after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,18,21,.68),transparent 24%,transparent 74%,rgba(4,22,23,.78)),
+     linear-gradient(90deg,rgba(10,27,29,.53) 3%,rgba(11,33,32,.39) 38%,transparent 65%);
+}
+.topline,.departure,.tools,.tools>*{display:flex;align-items:center}
+.topline,.departure{justify-content:space-between}
+.topline,.departure,.meter,.fin,.credits,.stats,.nt,.rt,.stop span,.stop em,nav a .no,.chat .t,.chat:before,.rainpoem small,.return span{font-family:var(--sans)}
+.topline{font-size:13px;letter-spacing:.13em;line-height:1.5;gap:1rem}
+.kicker{display:flex;align-items:center;gap:16px}
+.kicker:before{content:"";width:21px;height:21px;border-radius:100%;background:radial-gradient(ellipse,#f4dbc2 0 11%,transparent 13% 36%,#f4dbc2 37% 44%,transparent 47%);border:1px solid #f4dbc2;transform:scaleY(.66) rotate(-12deg)}
+.tools{gap:26px;font-size:14px;white-space:nowrap}
+.tools>*{min-height:44px;gap:7px;text-shadow:0 1px 5px #091319;transition:color .3s}
+.tools>*:hover{color:#ffce86}
+.tools [aria-pressed="true"] svg{opacity:.6}
+.mast{position:relative;padding:0 0 3vh}
+h1{font-size:clamp(48px,6vw,130px);font-weight:700;line-height:1.32;letter-spacing:.058em}
+.cry{color:#f8cd91}
+.sub{font-size:clamp(16px,1.4vw,23px);letter-spacing:.14em;margin-top:1.6em;line-height:2.5;color:#f4eee2}
+.sub b{font-weight:400;letter-spacing:.04em;font:inherit}
+.sub::first-line{font-size:1.22em;letter-spacing:.19em}
+.departure{line-height:1.5}
+.departure>a{font-size:15px;letter-spacing:.25em;gap:22px;display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #eee5c8aa}
+.departure>a .ico,.credits .ico{transition:transform .4s}
+.departure>a:hover .ico{transform:translateY(4px)}
+.station{text-align:right;font-size:16px;letter-spacing:.22em}
+.station .no{font:12px var(--sans);display:inline-block;border-right:1px solid #fff8da75;margin-right:.72em;padding-right:.8em;letter-spacing:.16em}
+.station .en{font:10px/1.6 var(--sans);letter-spacing:.16em;margin-top:6px}
+.ledger{margin-inline:auto;max-width:1090px;width:calc(100% - var(--margin) * 2);padding-top:clamp(40px,6vw,90px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:42px;border-bottom:1px solid var(--line);text-align:center}
+.stat{display:grid;gap:4px;position:relative}
+.stat + .stat:before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:var(--line)}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.25vw,34px);letter-spacing:.1em;line-height:1.4;font-variant-numeric:oldstyle-nums}
+.stat span{font-size:13px;letter-spacing:.1em;color:var(--dim)}
+.route{margin:40px 0 34px}
+.rt,.nt{font-size:12px;letter-spacing:.16em;color:var(--dim)}
+.rt b,.nt{color:var(--brick)}
+.rail{display:flex;position:relative;margin-top:32px}
+.rail:before{position:absolute;content:"";top:8px;left:10%;right:10%;height:1px;background:var(--line)}
+.stop{position:relative;text-align:center;flex:1;line-height:1.7;transition:color .2s;padding-top:30px}
+.stop:before{content:"";position:absolute;left:50%;top:2px;background:#e8edeb;
+  transform:translateX(-50%);width:9px;height:9px;border:2px solid #365956;border-radius:50%;transition:.3s}
+.stop.origin:before{background:#365956}
+.stop.end:before{border-color:var(--brick);background:var(--brick)}
+.stop:is(:hover,:focus-visible):before{box-shadow:0 0 0 7px #99402422;border-color:var(--brick);background:var(--brick)}
+.stop:is(:hover,:focus-visible) b,.stop.end b{color:var(--brick)}
+.stop b,.stop span,.stop em{display:block}
+.stop b{font-size:1em;font-weight:700;letter-spacing:.12em}
+.stop span,.stop em{font-size:13px;color:var(--dim);font-style:normal}
+#chapters{padding:28px 0 16px;border-block:1px solid var(--line);scroll-margin-top:22px}
+.nt{margin-bottom:1em}
+nav ol{list-style:none;columns:2;column-gap:5%}
+nav li{break-inside:avoid}
+nav a{display:flex;gap:14px;align-items:center;min-height:46px;font-size:.91em;line-height:1.6;transition:color .2s}
+nav a:hover{color:var(--brick)}
+nav a .no{font-size:12px;letter-spacing:.08em;color:var(--brick);font-weight:600;flex:none}
+nav a .dots{flex:auto;min-width:18px;border-bottom:1px dotted #6281827b}
+nav a:after{content:"↘";font-size:.88em;color:#556e71}
+main,footer{position:relative}
+main{isolation:isolate;padding-block:clamp(48px,8vw,135px) 20px}
+main:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#e8edeb 0%,#f0eee5 14%,#ecede5 32%,#e2e8e7 50%,#eeeade 73%,#e9ebe2 78%,#fbf2e2 93%);
+  pointer-events:none;
+}
+.meter{position:sticky;z-index:4;top:0;height:0;margin-left:0;display:flex;align-items:flex-start;justify-content:flex-end;font-size:13px;letter-spacing:.1em}
+.meter a{margin:18px 2.5vw 0 0;color:#324d4c;display:flex;align-items:center;gap:9px;padding:9px 12px;min-height:44px;
+background:#f5f5edf0;border-radius:2px;box-shadow:0 2px 10px #172c2912}
+.meter a:hover{color:var(--brick)}
+.slash{opacity:.48}.progress{position:absolute;top:0;left:0;right:0;height:2px;background:#b05232;transform-origin:left;transform:scaleX(var(--read,0))}
+section,footer{width:var(--body);margin-inline:auto}
+section{position:relative;margin-bottom:clamp(75px,8vw,140px);scroll-margin-top:92px}
+section > * + *{margin-top:1.38em}
+h2{font-weight:700;font-size:clamp(25px,2.3vw,36px);letter-spacing:.06em;line-height:1.55;text-wrap:balance}
+h2 .no{font-family:var(--sans);display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;font-weight:500;color:var(--brick);margin-bottom:14px}
+h2 .no:after{content:"";width:36px;border-top:1px solid currentColor}
+p,.note,blockquote{text-align:justify}
+p{letter-spacing:.022em;line-break:strict}
+.chat{font-size:.96em;margin-top:2.25em;margin-bottom:2em;position:relative;padding:1.1em 0 0 1.5em;line-height:1.93;border-left:1px solid #86a39f}
+.chat .me,.chat .other{margin:.3em 0}
+.chat .me{color:#7d391e}
+.chat .other{color:#125e63}
+.chat:before{content:"现场记录";position:absolute;left:0;top:-.55em;font-size:12px;color:var(--dim);letter-spacing:.16em;padding-left:2.36em}
+.chat:after{content:"";position:absolute;top:0;left:0;width:7px;height:7px;border-radius:50%;background:#53807c;transform:translate(-55%,18%)}
+.chat .t{color:var(--dim);font-size:13px;line-height:1.7;letter-spacing:.06em;margin:.6em 0 1em}
+.note{display:block;font-style:normal;font-size:.92em;line-height:1.95;color:var(--dim);margin-top:1.1em}
+.note:before{content:"◈";padding-right:.5em;color:#547573}
+blockquote{font-size:1.06em;line-height:2.06;padding-inline:1.4em;border-left:1px solid #50827e;color:#214d4c;letter-spacing:.022em}
+blockquote + blockquote{margin-top:.9em}
+.gold{color:#743518;border-color:#c38d4d}
+section .illustration{width:min(100vw - 6rem,1100px);margin-left:50%;transform:translateX(-50%);aspect-ratio:2.16/1;margin-block:clamp(25px,3.8vw,54px) 2em}
+.forest img{object-position:76% 42%}
+.train img{object-position:26% 52%}
+.lake img{object-position:59% 47%}
+.train:after{background:linear-gradient(0deg,#1c211933,transparent 45%)}
+.forest:after{background:linear-gradient(0deg,#061a1944,transparent 50%)}
+.rainpoem{text-align:center;position:relative;font-size:clamp(22px,2.4vw,38px);font-weight:400;line-height:2;letter-spacing:.14em;padding-block:2.2em;color:#30585c}
+.rainpoem small{display:block;font-size:12px;line-height:1.8;letter-spacing:.09em;margin:1.5em 0 0;color:var(--dim)}
+.splash-ink{display:inline-block;position:absolute;width:.19em;height:.28em;left:50%;top:.75em;
+background:#7c9f9e;border-radius:74% 4% 72% 58%;transform:translateY(calc(var(--verse,.7) * .8em)) rotate(-45deg)}
+.nucleus{color:#8f4626;width:clamp(115px,12vw,178px);margin:2.1em auto .85em}
+.nucleus svg{display:block;width:100%}
+.nucleus .orbits,.nucleus .spark,.nucleus .grains{transform-box:view-box;transform-origin:0 0}
+.nucleus .orbits{transform:scale(calc(.28 + var(--seed,1) * .72))}
+.nucleus .spark{transform:rotate(calc(var(--seed,1) * 80deg)) scale(calc(.38 + var(--seed,1) * .8))}
+.nucleus .grains{transform:rotate(calc(var(--seed,1) * -39deg)) scale(calc(1.6 - var(--seed,1) * .68));opacity:calc(.42 + var(--seed,1) * .58)}
+.crystal p{font-size:1.08em;line-height:2.1;color:#693a22;letter-spacing:.03em}
+.near{display:block;width:min(48%,236px);margin:2em auto .8em;color:#355b5a}
+#c10 .rainpoem{padding-block:2.6em 2em}
+.lake{background:#dddac4}
+.lake:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(112deg,rgba(25,56,67,.73),rgba(59,84,96,.35));opacity:calc(1 - var(--sun,1));z-index:1}
+.lake+.gold{font-size:1.12em;line-height:2.18;letter-spacing:.075em;padding-inline:0;text-align:center;border:none;margin:1.6em auto;color:#6a401c}
+.return{width:100%;position:relative;color:#63432c;line-height:1.25;padding-bottom:1.1em}
+.return svg{width:100%;display:block}
+.return span{position:absolute;white-space:nowrap;font-size:14px;letter-spacing:.18em;left:6.58%;top:62%;transform:translateX(-50%)}
+.return span+span{left:93%}
+.parcel{transform:translateX(calc(var(--sent,1) * 385px))}
+#c11{margin-bottom:2em}
+#c11 .gold{font-size:1.06em;line-height:2.2;margin:3.1em auto 2em;text-align:center;border:none;padding:0}
+footer{padding:2em 0 3em}
+body{background:linear-gradient(to bottom,#e8edeb 0 55%,#fbf2e2 91% 100%)}
+.fin{font-size:13px;color:#60594a;border-top:1px solid #7554344f;padding-top:26px;line-height:2}
+.credits{display:flex;justify-content:space-between;align-items:center;color:#6a442d;font-size:14px;letter-spacing:.12em;padding-top:3em}
+.credits a{display:flex;align-items:center;gap:15px;min-height:44px}
+.credits a:hover .ico{transform:translateY(-4px)}.credits a + a:hover .ico{transform:translateX(4px)}
+@media(max-width:990px){
+  .ledger{width:calc(100% - 64px)}
+  .stop span,.stop em{font-size:12px}
+  .meter a{font-size:11px;padding:6px 10px;min-height:40px;gap:6px;margin:7px 10px 0 0}
+  .meter .slash,.meter #count{display:none}.meter a{font-size:0;gap:0;justify-content:center;min-width:44px}
+  .meter .ico{width:19px;height:19px}
+  section .illustration{width:calc(100vw - 44px)}
+  section{scroll-margin-top:58px}
+  h1{font-size:6.8vw}
+}
+@media(max-width:720px){
+  .cover{min-height:570px;max-height:920px;height:94vh;height:94svh;justify-content:flex-start;padding:clamp(16px,3vh,30px) 6vw clamp(26px,5vh,48px)}
+  .topline{font-size:10px;letter-spacing:.115em;gap:4px}
+  .kicker{gap:6px}.kicker:before{display:none}
+  .tools{font-size:12px;gap:12px;letter-spacing:.03em}.tools>*{gap:4px}
+  .mast{margin-top:clamp(34px,8svh,90px);padding:0}
+  h1{font-size:clamp(32px,10.2vw,61px);letter-spacing:.068em}
+  .sub{font-size:clamp(12px,3.06vw,16px);letter-spacing:.055em;margin-top:1.5em;line-height:2.15}
+  .sub::first-line{font-size:1.26em;letter-spacing:.12em}
+  .departure{margin-top:auto;align-items:flex-end}
+  .departure>a{font-size:14px;gap:15px}
+  .station{font-size:15px}.station .en{font-size:9px;letter-spacing:.09em}
+  .street:after{background:linear-gradient(180deg,#061b20ab 0%,#091d20a8 24%,#0b20234d 41%,transparent 60%,#09202147 78%,#061617cd 100%)}
+  .street img{object-position:72% 65%}
+  .ledger{width:calc(100% - 44px)}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:25px;padding-bottom:30px}
+  .stat span{font-size:12px}
+  .stat:nth-child(3):before{content:none}
+  .rail{display:grid;margin-top:20px;gap:8px}
+  .rail:before{inset:25px auto 25px 7px;height:auto;width:1px}
+  .stop{display:grid;grid-template-columns:26% 1fr;text-align:left;padding:6px 0 6px 28px}
+  .stop b{grid-row:span 2;align-self:center;font-size:16px;letter-spacing:.06em}
+  .stop span,.stop em{font-size:13px}
+  .stop:before{left:7.5px;top:50%;transform:translate(-50%,-50%)}
+  .route{margin:28px 0}
+  .rt{font-size:11px;letter-spacing:.095em}
+  nav ol{columns:1}
+  nav a{gap:10px}
+  nav a .dots{min-width:10px}
+  nav li:last-child{margin-bottom:.8em}
+  h2{letter-spacing:.045em}
+  section .illustration{width:100vw;aspect-ratio:1.34;margin-block:1.5em}
+  section .train{aspect-ratio:1.4}.train img{object-position:22% 50%}
+  .chat{padding-left:1em}
+  .chat:before{padding-left:1.4em}
+  .note{font-size:.955em}
+  blockquote{font-size:1.02em;padding-inline:1em 0}
+  .rainpoem{letter-spacing:.09em}
+  .crystal p{font-size:1.03em}
+  .lake+.gold{letter-spacing:.02em;font-size:1em}
+  .return span{font-size:12px;letter-spacing:.1em}
+  .meter{pointer-events:none}
+  .meter a{display:none}
+  .credits{padding-top:2em}
+}
+@media (max-width:350px){
+  .topline{letter-spacing:.04em}.tools{gap:9px}.tools .ico{width:14px;height:14px}
+  .sub{letter-spacing:0}.sub::first-line{letter-spacing:.09em}.stat span{letter-spacing:.025em}
+  section .rainpoem{font-size:20px;letter-spacing:.045em}
+  .rt{letter-spacing:.04em}
+  .stop b{font-size:15px}.stop span,.stop em{font-size:12px}
+}
+@media (min-width:721px) and (max-aspect-ratio:1/1){
+  .cover{height:80svh}
+  .mast{padding-bottom:15vh}
+  .street:after{background:linear-gradient(90deg,#041719ad 5%,#061e2052 58%,transparent),linear-gradient(180deg,#061e2099,transparent 55%,#061e2077 82%,#061e20d9)}
+}
+@media (min-aspect-ratio:2/1) and (min-width:1000px){
+  .cover{height:50vw;max-height:1100px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+:root[data-still]{scroll-behavior:auto}
+:root[data-still] .illustration canvas{display:none}
+@media print{
+  :root{font-size:12pt;color:#111}
+  body,main,footer,.cover{background:#fff;color:#111;font-size:11pt}
+  .cover{height:auto;min-height:auto;display:block;max-height:none;text-shadow:none;padding:0;margin-bottom:24pt}
+  .sub,.cry,.station{color:#111}
+  .mast{margin:10pt 0}h1{font-size:30pt}
+  .street,.illustration canvas,.tools,.departure>a,.meter,.credits,.skip,.ledger{display:none}
+  main{padding:0}main:before{display:none}
+  section,footer{width:100%;margin:0 0 2em;break-inside:auto}
+  section .illustration{max-width:100%;width:85%;aspect-ratio:2.5/1}
+  .lake:after,.forest:after,.train:after{display:none}
+  h2{font-size:18pt;break-after:avoid}p,blockquote{orphans:2;widows:2}
+  .chat,.rainpoem,.illustration{break-inside:avoid}
+}
+h2{position:relative}
+h2 .phrase{display:inline-block;max-width:100%}
+h2 .no{width:max-content;min-height:36px;margin-bottom:8px}
+h2 .no:hover{text-decoration:underline;text-underline-offset:5px}
+.cut{position:absolute;right:4px;top:-5px;width:42px;height:42px;color:#567670;opacity:.88}
+.cut path{stroke-dasharray:120;stroke-dashoffset:calc(105 * (1 - var(--cut,1)))}
+.illustration[tabindex]{cursor:crosshair}
+.illustration:focus-visible{outline:1px solid #ffefbb;outline-offset:-7px}
+.lake:focus-visible{outline-color:#663b17}
+.cover .illustration:focus-visible{outline-offset:-12px}
+@media(max-width:1090px){.meter{pointer-events:none}.meter a{display:none}}
+@media(max-width:720px){.cut{width:34px;height:34px;top:0}}
+@media print{.cut{display:none}}
 
-  .wrap{max-width:840px; margin:0 auto; padding:0 28px 140px; position:relative; z-index:5}
-
-  /* ================= 封面 ================= */
-  .cover{position:relative; padding:96px 0 64px}
-  .kicker{
-    display:inline-flex; align-items:center; gap:14px;
-    font-size:12.5px; letter-spacing:.42em; color:var(--dim);
-    animation:rise .9s .1s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .kicker::before{content:""; width:44px; height:1px; background:var(--neon)}
-  h1{
-    margin-top:34px; font-weight:900; font-size:clamp(44px,8vw,82px);
-    line-height:1.24; letter-spacing:.05em; color:#f3f6fa;
-    text-shadow:0 0 42px rgba(232,176,75,.16);
-    animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) both;
-  }
-  h1 .cry{
-    color:var(--rain); position:relative; display:inline-block;
-    text-shadow:0 0 30px rgba(143,182,212,.35);
-  }
-  h1 .cry::after{ /* 一滴泪 */
-    content:""; position:absolute; right:14%; bottom:-15px; width:7px; height:10px;
-    background:var(--rain); opacity:0;
-    border-radius:50% 50% 58% 58% / 30% 30% 70% 70%;
-    box-shadow:0 0 8px rgba(163,198,226,.6);
-    animation:drip 3.4s 1.8s ease-in infinite;
-  }
-  @keyframes drip{0%,58%{opacity:0; transform:translateY(-4px) scale(.5)} 68%{opacity:.9; transform:none} 100%{opacity:0; transform:translateY(30px) scaleY(1.25)}}
-  .cover .sub{
-    margin-top:26px; color:#b3bfce; font-size:16px; letter-spacing:.12em;
-    animation:rise 1s .4s both;
-  }
-  .cover .sub b{color:var(--neon)}
-  /* 城市天际线（SVG 剪影 + 街灯余晖） */
-  .skyline{
-    position:absolute; left:-28px; right:-28px; bottom:-2px; height:110px; pointer-events:none;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 110' preserveAspectRatio='none'%3E%3Cpath d='M0 110V72h28V54h20v18h26V38h34v34h22V60h30v12h24V26h12V14h10v12h12v46h30V50h26v22h20V34h38v38h24V58h30v14h22V30h14V18h12v12h14v42h28V56h24v16h26V44h32v28h22V62h28v10h24V36h34v36h26V54h20v18h28v38z' fill='%23090e16'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
-    filter:drop-shadow(0 -6px 30px rgba(240,189,88,.10));
-    opacity:.85;
-  }
-  /* 站牌（仿南京地铁制式：绿底白字白描边） */
-  .station{
-    position:absolute; right:0; top:96px;
-    background:#0f8f6c; border:2px solid #f2fffa; border-radius:10px;
-    padding:12px 20px 10px; text-align:center;
-    box-shadow:0 14px 44px rgba(0,0,0,.5), 0 0 0 4px rgba(15,143,108,.28);
-    animation:rise 1.1s .6s both;
-  }
-  .station .en{font-size:10px; letter-spacing:.22em; color:#d9f6ec; text-transform:uppercase; margin-top:4px}
-  .station .zh{font-family:var(--serif); font-weight:900; font-size:25px; letter-spacing:.14em; color:#fff; vertical-align:middle}
-  .station .no{
-    display:inline-grid; place-items:center; margin-right:10px; vertical-align:middle;
-    width:25px; height:25px; border-radius:50%; background:#fff;
-    color:#0f8f6c; font-size:11.5px; font-weight:700; font-family:var(--serif);
-  }
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:54px; margin-bottom:36px; animation:rise 1s .75s both}
-  .stat{
-    background:var(--glass); border:1px solid var(--line); padding:18px 16px 14px;
-    border-radius:4px; backdrop-filter:blur(4px); position:relative; overflow:hidden;
-  }
-  .stat::before{content:""; position:absolute; top:0; left:0; right:0; height:2px;
-    background:linear-gradient(90deg,var(--neon),transparent)}
-  .stat b{display:block; font-size:30px; font-weight:900; color:var(--neon); letter-spacing:.02em}
-  .stat span{font-size:12px; color:var(--dim); letter-spacing:.16em}
-  @keyframes rise{from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:none}}
-
-  /* ================= 线路图 ================= */
-  .route{
-    margin:40px 0 26px; padding:32px 30px 38px; background:var(--card);
-    border:1px solid var(--line); border-radius:6px; overflow-x:auto;
-  }
-  .route .rt{font-size:11.5px; letter-spacing:.4em; color:var(--dim); margin-bottom:30px}
-  .route .rt b{color:var(--metro); letter-spacing:.1em}
-  .rail{display:flex; min-width:620px; position:relative; padding:0 8px}
-  .rail::before{
-    content:""; position:absolute; top:10px; left:0; right:0; height:4px; border-radius:4px;
-    background:linear-gradient(90deg,#1b3d33, var(--metro) 20%, var(--metro) 85%, #1b3d33);
-    box-shadow:0 0 18px rgba(38,161,122,.35);
-  }
-  .stop{flex:1; position:relative; padding-top:30px; text-align:center}
-  .stop::before{
-    content:""; position:absolute; top:3px; left:50%; transform:translateX(-50%);
-    width:14px; height:14px; border-radius:50%;
-    background:#0c1118; border:3px solid var(--metro);
-  }
-  .stop.origin::before{border-color:var(--dim)}
-  .stop.end::before{background:var(--neon); border-color:var(--neon); box-shadow:0 0 14px rgba(232,176,75,.6)}
-  .stop b{display:block; font-family:var(--disp); font-size:17px; letter-spacing:.12em; color:#e8edf3}
-  .stop span{font-size:11px; color:var(--dim); letter-spacing:.08em}
-  .stop em{display:block; font-style:normal; font-size:11.5px; color:var(--metro); margin-top:2px}
-  .stop.end em{color:var(--neon)}
-
-  /* ================= 目录 ================= */
-  nav{
-    margin:0 0 40px; padding:32px 36px; background:var(--glass);
-    border:1px solid var(--line); border-radius:6px; backdrop-filter:blur(4px);
-  }
-  nav .nt{font-size:11.5px; letter-spacing:.4em; color:var(--dim); margin-bottom:16px}
-  nav ol{list-style:none; columns:2; column-gap:48px}
-  nav li{padding:5px 0; font-size:15.5px; break-inside:avoid}
-  nav li a{color:var(--ink); text-decoration:none; display:flex; align-items:baseline; gap:12px}
-  nav li a:hover .no{color:var(--neon); text-shadow:0 0 12px rgba(232,176,75,.7)}
-  nav li .no{font-family:var(--disp); color:var(--metro); font-size:13px; min-width:2.2em; letter-spacing:.1em; transition:.25s}
-  nav li .dots{flex:1; border-bottom:1px dotted var(--line); transform:translateY(-4px)}
-
-  /* ================= 章节 ================= */
-  section{margin-top:96px}
-  h2{
-    display:flex; align-items:baseline; gap:18px;
-    font-size:25px; font-weight:900; letter-spacing:.07em; color:#f0f4f8;
-    padding-bottom:16px; margin-bottom:30px; border-bottom:1px solid var(--line); position:relative;
-  }
-  h2::after{content:""; position:absolute; bottom:-1px; left:0; width:72px; height:2px;
-    background:linear-gradient(90deg,var(--neon),transparent)}
-  h2 .no{font-family:var(--disp); font-weight:400; font-size:15px; color:var(--metro); letter-spacing:.22em}
-  p{margin:0 0 22px; text-align:justify}
-
-  /* 车票式对话卡 */
-  .chat{
-    background:var(--card); border:1px solid var(--line); border-radius:6px;
-    margin:30px 0; padding:20px 26px 16px; font-size:15.5px; line-height:1.95;
-    position:relative; box-shadow:0 12px 40px rgba(0,0,0,.35);
-  }
-  .chat::before{
-    content:"现场记录"; position:absolute; top:-11px; left:18px;
-    font-size:11px; letter-spacing:.3em; color:var(--neon);
-    background:var(--night); padding:0 10px; border:1px solid var(--line); border-radius:3px;
-  }
-  .chat .t{color:var(--dim); font-size:12.5px; letter-spacing:.1em; margin-bottom:8px}
-  .chat div{margin:3px 0}
-  .chat .me{color:#f4dca4; padding-left:14px; border-left:2px solid rgba(240,189,88,.55)}
-  .chat .other{color:#bcdaf0; padding-left:14px; border-left:2px solid rgba(163,198,226,.5)}
-  em.note{
-    display:block; font-style:normal; margin-top:16px; padding-top:12px;
-    border-top:1px dashed var(--line); font-size:14.5px; line-height:1.9; color:#aab6c6;
-  }
-  em.note::before{content:"◈ "; color:var(--metro)}
-
-  /* 雨玻璃引文 */
-  blockquote{
-    margin:38px 0; padding:28px 32px; border-radius:6px;
-    background:linear-gradient(165deg, rgba(143,182,212,.08), rgba(19,27,40,.9));
-    border:1px solid #24384c; border-left:4px solid var(--rain);
-    font-size:19px; line-height:2.15; color:#dee8f2; letter-spacing:.03em;
-    box-shadow:inset 0 0 60px rgba(143,182,212,.05);
-  }
-  blockquote.gold{border-left-color:var(--neon); color:#eedfbf;
-    background:linear-gradient(165deg, rgba(232,176,75,.08), rgba(19,27,40,.92));
-    border-color:#3a3220}
-  /* 雨滴诗 */
-  .rainpoem{
-    margin:44px auto; text-align:center; font-family:var(--disp);
-    font-size:clamp(24px,4.4vw,34px); letter-spacing:.3em; line-height:2.3; color:#d6e6f5;
-    text-shadow:0 0 26px rgba(143,182,212,.35);
-  }
-  .rainpoem small{display:block; font-family:var(--serif); font-size:13px; color:var(--dim); letter-spacing:.2em; margin-top:8px}
-
-  /* 凝结核水晶 */
-  .crystal{
-    margin:46px auto; width:min(560px,100%); padding:40px 34px 36px; text-align:center;
-    background:radial-gradient(closest-side, rgba(232,176,75,.10), transparent 75%), var(--card);
-    border:1px solid #3a3220; border-radius:8px; position:relative;
-  }
-  .crystal .gem{
-    width:20px; height:20px; margin:0 auto 22px; transform:rotate(45deg);
-    background:linear-gradient(135deg,#f4d489,var(--neon) 55%,#8a6420);
-    box-shadow:0 0 24px rgba(232,176,75,.75), 0 0 90px rgba(232,176,75,.3);
-    animation:pulse 3.2s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(232,176,75,.6),0 0 70px rgba(232,176,75,.22)} 50%{box-shadow:0 0 30px rgba(232,176,75,.95),0 0 130px rgba(232,176,75,.4)}}
-  .crystal p{margin:0; font-size:18.5px; line-height:2.15; color:#e3d4b4; text-align:center}
-
-  .fin{
-    margin-top:110px; padding:30px 0 0; border-top:1px solid var(--line);
-    color:var(--dim); font-size:13.5px; line-height:2.1; position:relative;
-  }
-  .fin::before{
-    content:"终点站"; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-    background:var(--night); padding:0 16px; font-family:var(--disp);
-    color:var(--metro); font-size:14px; letter-spacing:.4em;
-  }
-
-  .rv{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
-  .rv.in{opacity:1; transform:none}
-
-  @media (max-width:720px){
-    .station{position:static; display:inline-block; margin-top:36px; transform:none}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    nav ol{columns:1}
-    .cover{min-height:auto}
-  }
 </style>
 </head>
-<body>
-<div class="rain-layer" id="rain"></div>
-<div class="wrap">
-
-<!-- ================= 封面 ================= -->
+<body id="top">
+<a class="skip" href="#c1">跳至正文</a>
 <header class="cover">
-  <div class="kicker">LX ARCHIVE · 城市卷 第一篇</div>
-  <h1>一个<span class="cry">爱哭</span>的城市</h1>
+<figure class="illustration street" id="rain"><img alt="插画：梧桐树下，一把朱红的伞停在南京的雨里。" src="sycamore-05.webp" fetchpriority="high" width="1672" height="941"><canvas aria-hidden="true"></canvas></figure>
+<div class="topline">
+<div class="kicker">LX ARCHIVE · 城市卷 第一篇</div>
+
+<div class="tools"><button type="button" id="still" hidden aria-pressed="false"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 12a4 4 0 0 1 0-8A6 6 0 0 1 17 6a3.2 3.2 0 1 1 1 6Z"/><path d="M8 15l-1 3 M12 16l-1 4 M16 15l-1 3"/></svg><span>静景</span></button><a href="#chapters"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h17M3 12h12M3 18h17"/></svg>目录</a></div>
+</div>
+<div class="mast">
+<h1>一个<span class="cry">爱哭</span>的城市</h1>
   <div class="sub">南京、巴别兽与三个附近<br><b>2024.06.28</b> —— <b>2026.06.17</b> · 每次来都在下雨</div>
 
-  <aside class="station">
+
+</div>
+<div class="departure"><a href="#c1">启程 <svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v19M5 14l7 7 7-7"/></svg></a><aside class="station">
     <span class="no">S2</span><span class="zh">苜蓿园</span>
     <div class="en">MUXUYUAN · NANJING METRO</div>
   </aside>
 
-  <div class="stats">
+</div>
+</header>
+<div class="ledger">
+<div class="stats">
     <div class="stat"><b>3 次</b><span>南京之行</span></div>
     <div class="stat"><b>1/10</b><span>模法黑客松入选率</span></div>
     <div class="stat"><b>1 枚</b><span>由此诞生的代号</span></div>
     <div class="stat"><b>3 盒</b><span>逆流而上的绿豆糕</span></div>
   </div>
-  <div class="skyline"></div>
-</header>
 
-<!-- ================= 线路图 ================= -->
 <div class="route rv">
   <div class="rt">ROUTE MAP · <b>宁行线</b> 西安 ⇄ 南京 · 全程三站</div>
   <div class="rail">
-    <div class="stop origin"><b>西安</b><span>始发</span><em>固定的形状</em></div>
-    <div class="stop"><b>第一站</b><span>2026.01 模法黑客松</span><em>没有人知道我是谁</em></div>
-    <div class="stop"><b>第二站</b><span>2026.03 巴别兽路演</span><em>不是队员也要去</em></div>
-    <div class="stop"><b>第三站</b><span>2026.05 南客松</span><em>与南京因果圆满</em></div>
-    <div class="stop end"><b>凝结核</b><span>2026.07</span><em>一枚代号的出生</em></div>
+    <a class="stop origin" href="#c1"><b>西安</b><span>始发</span><em>固定的形状</em></a>
+    <a class="stop" href="#c4"><b>第一站</b><span>2026.01 模法黑客松</span><em>没有人知道我是谁</em></a>
+    <a class="stop" href="#c6"><b>第二站</b><span>2026.03 巴别兽路演</span><em>不是队员也要去</em></a>
+    <a class="stop" href="#c10"><b>第三站</b><span>2026.05 南客松</span><em>与南京因果圆满</em></a>
+    <a class="stop end" href="#c8"><b>凝结核</b><span>2026.07</span><em>一枚代号的出生</em></a>
   </div>
 </div>
 
-<!-- ================= 目录 ================= -->
-<nav class="rv">
+
+<nav id="chapters" aria-label="章节目录">
   <div class="nt">READING MAP</div>
   <ol>
     <li><a href="#c1"><span class="no">01</span>伏笔：第一志愿<span class="dots"></span></a></li>
@@ -290,15 +331,18 @@
   </ol>
 </nav>
 
-<!-- ================= 正文 ================= -->
+
+</div>
+<main>
+<div class="meter" aria-label="阅读进度"><a href="#chapters" aria-label="返回目录"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h17M3 12h12M3 18h17"/></svg><span id="count">01</span><span class="slash">/</span>11</a><span class="progress"></span></div>
 <section id="c1" class="rv">
-  <h2><span class="no">第 01 站</span>伏笔：第一志愿</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 01 站</a>伏笔：第一志愿<svg class="cut" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h27v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8zM25 11v20" stroke-dasharray="3 1"/><path d="M11 16h9m-9 5h7m-7 5h9"/></svg></h2>
   <p>这个故事的第一条记录，比南京之行早了一年半。2024 年 6 月 28 日，高考志愿：他的第一志愿是南京邮电大学——「南京邮电专业好且不怕调剂」。</p>
   <p>他最终没有去成南京，去了西安。命运把这张票退了回来，但没有注销。一年半以后，南京用另一种方式把他叫了过去。</p>
 </section>
 
 <section id="c2" class="rv">
-  <h2><span class="no">第 02 站</span>心潮澎湃啊🌊</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 02 站</a>心潮澎湃啊🌊<svg class="cut" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24C10 24 10 12 19 12S37 25 29 25s-3-5 0-4M5 28c9-2 11-8 14-10m0 7-7 6m8-1q5 3 15-1"/></svg></h2>
   <div class="chat">
     <div class="t">2026-01-26</div>
     <div class="other">行知：梁博星同学，恭喜你入选模法黑客松s2模法师，明天会发出正式邀请函哦</div>
@@ -309,7 +353,8 @@
 </section>
 
 <section id="c3" class="rv">
-  <h2><span class="no">第 03 站</span>牛首山：一个人的前夜</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 03 站</a>牛首山：一个人的前夜</h2>
+<figure class="illustration forest" aria-label="插画：牛首山的幽径在灯下转弯，山路尽头有一个人。"><img loading="lazy" decoding="async" alt="插画：牛首山的幽径在灯下转弯，山路尽头有一个人。" src="niushou-05.webp" width="1774" height="887"><canvas aria-hidden="true"></canvas></figure>
   <div class="chat">
     <div class="t">2026-01-30 · 比赛前一天，独自游牛首山</div>
     <div class="me">我：牛首山</div>
@@ -320,7 +365,7 @@
 </section>
 
 <section id="c4" class="rv">
-  <h2><span class="no">第 04 站</span>这里没有人知道我是谁</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 04 站</a>这里没有人知道我是谁<svg class="cut" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M29 11a14 14 0 1 0-1 19M23 16a7 7 0 1 0 0 9"/><path d="M17 21h20m-5-5 5 5-5 5"/></svg></h2>
   <p>1 月 31 日，比赛开场。他后来在朋友圈和笔记里反复回到这一刻：</p>
   <blockquote>到的时候不认识任何人。坐在会场角落，听别人介绍自己，我忽然意识到一件事——这里没有人知道我是谁。在西安，我是某种固定的形状：说话的方式，开口前的迟疑，某种已被周围人默认的性格。但南京不知道这些。</blockquote>
   <blockquote>那一刻我第一次感受到一种很奇怪的自由。不是说我突然变成了另一个人，而是说，那些原本包裹着我的默认、惯性和路径依赖，突然松了一下。</blockquote>
@@ -328,7 +373,7 @@
 </section>
 
 <section id="c5" class="rv">
-  <h2><span class="no">第 05 站</span>巴别兽：一群人的名字</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 05 站</a>巴别兽：一群人的名字<svg class="cut" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 18 28 32 10 8 27 28 31 17 7z" stroke-width=".75"/><g fill="currentColor"><circle cx="5" cy="16" r="1.8"/><circle cx="18" cy="28" r="1.8"/><circle cx="32" cy="10" r="1.8"/><circle cx="8" cy="27" r="1.8"/><circle cx="28" cy="31" r="1.8"/><circle cx="17" cy="7" r="1.8"/></g></svg></h2>
   <p>巴别塔是人类因语言不通而造不完的塔；巴别兽是一群语言不同的人——农学的、电信的、文科的、写代码的——凑在一起把东西真的造出来。这个团队的花名册，散落在此后半年的对话里：</p>
   <p><b>李栋</b>，南农，后来喊他「星哥」「博星」「哥」，把他拉进一个又一个比赛群；<b>谭朗</b>，「我现在是咱们这个petalk的主要技术开发」；<b>周杭</b>，「我是群聊『宠言PeTalk夺冠小队』的小番茄」「对了s2黑客松我们见过的」「我当时在前台负责签到hh」；还有行知，那个发来邀请函、后来被他「一下子猜出了 MBTI 和星座」的组织者。</p>
   <div class="chat">
@@ -339,7 +384,8 @@
 </section>
 
 <section id="c6" class="rv">
-  <h2><span class="no">第 06 站</span>第二次去：不是队员也要去</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 06 站</a>第二次去：<span class="phrase">不是队员也要去</span></h2>
+<figure class="illustration train" aria-label="插画：隔夜的车窗，灯影和雨痕。"><img loading="lazy" decoding="async" alt="插画：隔夜的车窗，灯影和雨痕。" src="night-train-05.webp" width="1860" height="846"><canvas aria-hidden="true"></canvas></figure>
   <p>三月中旬，巴别兽的项目要在南京路演。他不是正式队员。</p>
   <div class="chat">
     <div class="t">2026-03-19</div>
@@ -358,7 +404,7 @@
 </section>
 
 <section id="c7" class="rv">
-  <h2><span class="no">第 07 站</span>盛宴之后，泪流满面</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 07 站</a>盛宴之后，泪流满面</h2>
   <div class="chat">
     <div class="t">2026-03-23 · 离开南京</div>
     <div class="me">我：走了</div>
@@ -366,6 +412,7 @@
     <em class="note">同一天他在朋友圈只写了十六个字。对人说话用[OK]收尾，对世界说话用泪流满面——两个账号，两种诚实。</em>
   </div>
   <div class="rainpoem">
+<span class="splash-ink" aria-hidden="true"></span>
     心中猛虎，细嗅蔷薇<br>盛宴之后，泪流满面
     <small>—— manifold 朋友圈 · 2026-03-23</small>
   </div>
@@ -373,17 +420,25 @@
 </section>
 
 <section id="c8" class="rv">
-  <h2><span class="no">第 08 站</span>凝结核：一枚代号的出生</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 08 站</a>凝结核：<span class="phrase">一枚代号的出生</span></h2>
   <p>3 月 23 日的 manifold 朋友圈里，还有另一段话。当时没有人知道，它会在三个多月后成为一个数字灵魂工程的代号：</p>
   <div class="crystal">
-    <div class="gem"></div>
+    <div class="nucleus" aria-hidden="true">
+<svg viewBox="-90 -90 180 180" fill="none" stroke="currentColor">
+  <g class="orbits" stroke-width=".6" opacity=".7"><circle r="32"/><circle r="44" stroke-dasharray="2 4"/><circle r="61"/><circle r="77" stroke-dasharray="1.8 4"/></g>
+  <g class="spark" stroke-width=".8"><path d="M-13-3L-7-15 5-19 13-9 10 11-1 18-12 8Z" fill="#f5e1b8"/>
+  <path d="M-13-3L-3-2 13-9 10 11-1 18-3-2-7-15 5-19-3-2-12 8Z" fill="#d29750"/>
+  <path d="M-3-2L10 11 13-9Z" fill="#b05929"/><path d="M5-19L13-9-3-2Z" fill="#fff1ca"/>
+  <path d="M-3-2V1L-12 8-13-3Z" fill="#fde5a7"/></g>
+  <g class="grains" fill="currentColor" stroke="none"><circle cx="23" cy="0" r="1.85" transform="rotate(3162.5)"/><circle cx="26" cy="0" r="0.85" transform="rotate(3575.0)"/><circle cx="29" cy="0" r="1.25" transform="rotate(3987.5)"/><circle cx="32" cy="0" r="1.65" transform="rotate(4400.0)"/><circle cx="35" cy="0" r="0.65" transform="rotate(4812.5)"/><circle cx="38" cy="0" r="1.05" transform="rotate(5225.0)"/><circle cx="41" cy="0" r="1.45" transform="rotate(5637.5)"/><circle cx="44" cy="0" r="1.85" transform="rotate(6050.0)"/><circle cx="47" cy="0" r="0.85" transform="rotate(6462.5)"/><circle cx="50" cy="0" r="1.25" transform="rotate(6875.0)"/><circle cx="53" cy="0" r="1.65" transform="rotate(7287.5)"/><circle cx="56" cy="0" r="0.65" transform="rotate(7700.0)"/><circle cx="59" cy="0" r="1.05" transform="rotate(8112.5)"/><circle cx="62" cy="0" r="1.45" transform="rotate(8525.0)"/><circle cx="65" cy="0" r="1.85" transform="rotate(8937.5)"/><circle cx="68" cy="0" r="0.85" transform="rotate(9350.0)"/><circle cx="71" cy="0" r="1.25" transform="rotate(9762.5)"/><circle cx="74" cy="0" r="1.65" transform="rotate(10175.0)"/><circle cx="77" cy="0" r="0.65" transform="rotate(10587.5)"/></g></svg></div>
     <p>「南京在我认知里留下了一个锚点，虚的，但真实存在。像化学里的凝结核——那块微小的晶体，是之后所有生长的起点。我偶尔想到那座城市，会用那段时间的视角来看眼前的事，像用一把外来的尺子重新量了量原来以为熟悉的东西。」</p>
   </div>
   <p>「凝结核」——一个化学名词，被用来安放一座城市。后来当他把六年的数字痕迹交给 AI、问出「你能不能成为我」时，三位互不知情的评审都把这个词排在代号候选的第一位。一个人格文件的名字，出生在南京。</p>
 </section>
 
 <section id="c9" class="rv">
-  <h2><span class="no">第 09 站</span>三个附近</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 09 站</a>三个附近</h2>
+<svg class="near" aria-hidden="true" viewBox="0 0 250 84" fill="none" stroke="currentColor" stroke-width=".7"><ellipse cx="92" cy="42" rx="12" ry="7.4399999999999995" stroke-opacity="0.63"/><ellipse cx="92" cy="42" rx="21" ry="13.02" stroke-opacity="0.56"/><ellipse cx="92" cy="42" rx="30" ry="18.6" stroke-opacity="0.48"/><ellipse cx="92" cy="42" rx="39" ry="24.18" stroke-opacity="0.41"/><ellipse cx="92" cy="42" rx="48" ry="29.759999999999998" stroke-opacity="0.34"/><ellipse cx="92" cy="42" rx="57" ry="35.339999999999996" stroke-opacity="0.26"/><ellipse cx="158" cy="42" rx="12" ry="7.4399999999999995" stroke-opacity="0.63"/><ellipse cx="158" cy="42" rx="21" ry="13.02" stroke-opacity="0.56"/><ellipse cx="158" cy="42" rx="30" ry="18.6" stroke-opacity="0.48"/><ellipse cx="158" cy="42" rx="39" ry="24.18" stroke-opacity="0.41"/><ellipse cx="158" cy="42" rx="48" ry="29.759999999999998" stroke-opacity="0.34"/><ellipse cx="158" cy="42" rx="57" ry="35.339999999999996" stroke-opacity="0.26"/><path stroke-dasharray="2 4" d="M34 42H216"/><circle cx="92" cy="42" r="2" fill="currentColor"/><circle cx="158" cy="42" r="2" fill="currentColor"/></svg>
   <p>四月，他把南京写进了一篇讲稿，给这段经历起了一个费孝通式的名字——「三个附近」：</p>
   <blockquote>第一个，叫遥远的附近。费孝通讲「差序格局」，说每个人都是以自己为圆心，一圈一圈向外展开……南京本来离我很远，但当我真正走进去之后，它就不再只是「远方」了，它开始影响我，开始改变我，开始在我身上留下痕迹。这个时候，远方就变成了一种「附近」。</blockquote>
   <blockquote>第二个，叫附近的附近。真正有意思的，不是在外地的时候，而是在你回来之后。我回到西安以后，南京并没有结束。它在我的认知里留下了一个锚点……我开始不自觉地带着那段经历的视角，重新看原来很熟悉的生活。你会重新看学校，重新看自己，重新看人与人之间的关系，也重新看「我到底想成为什么样的人」。</blockquote>
@@ -391,7 +446,7 @@
 </section>
 
 <section id="c10" class="rv">
-  <h2><span class="no">第 10 站</span>第三次去：帐篷、青旅与美龄宫</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">第 10 站</a>第三次去：<span class="phrase">帐篷、青旅与美龄宫</span></h2>
   <p>四月，李栋提到知识产权黑客松，他秒回：「我去，这得搞」。组队分工在四月十八日定下：「软件你和谭朗」「产品我来讲故事」。项目叫「锦城智护」——AI 审专利，UI 里他坚持要「往江苏南京的文化上面靠，比如说非遗啥的」。他对别人坦白得很彻底：「其实我是想借这个机会来南京玩的（」。</p>
   <div class="chat">
     <div class="t">2026-04-28 → 04-30 · 第三次出发</div>
@@ -405,12 +460,29 @@
     南京<br>一个爱哭的城市<br>每次来都在下雨
   </div>
   <p>比赛结束后他一个人补完了两年前欠下的行程。5 月 4 日，美龄宫、音乐台、梧桐大道、玄武湖——「对南京的第一次印象是在一部小说中描述的美龄宫……回想来要去的意愿并不是对历史的追寻，而是对那段印象的一种眷念」。走完这一天，他写下：</p>
+<figure class="illustration lake" aria-label="插画：雨过天晴，玄武湖上波光明灭。"><img loading="lazy" decoding="async" alt="插画：雨过天晴，玄武湖上波光明灭。" src="xuanwu-05.webp" width="1672" height="941"><canvas aria-hidden="true"></canvas></figure>
   <blockquote class="gold">行文至此，与南京因果圆满，<br>5月4日，晴，于南京玄武湖畔<br>还有就是，这里好大，还没走完[发抖]</blockquote>
   <p>注意天气：<b>晴</b>。爱哭的城市在告别这天没有下雨。他甚至有了自己的据点——「南大鼓楼附近的阿sir咖啡也很权威，很有故事，我经常去蹭[旺柴]」。「经常」二字，是一个城市变成附近的最终证据。</p>
 </section>
 
 <section id="c11" class="rv">
-  <h2><span class="no">终点站</span>绿豆糕逆流而上</h2>
+  <h2><a class="no" href="#chapters" title="返回目录">终点站</a>绿豆糕逆流而上</h2>
+<div class="return" aria-hidden="true">
+<svg viewBox="0 0 760 150" fill="none" stroke="currentColor">
+ <defs>
+   <g id="tin" stroke-width="1.5" stroke-linejoin="round">
+     <path d="M-17-12L7-18 19-10 -5-3Z" fill="#f6e5ba"/>
+     <path d="M-17-12L-5-3 -5 13 -17 4Z" fill="#b58c57"/>
+     <path d="M19-10L-5-3 -5 13 19 6Z" fill="#d3ad71"/>
+     <path d="M-6-15L7-6 7 10 M-10 9V-7L14-13" stroke="#993a29" stroke-width="2"/>
+     <path d="M1-10Q3-19 6-16T1-10Q-6-16-7-12T1-10" stroke="#993a29" fill="none"/>
+   </g>
+ </defs>
+ <path d="M52 74H704" stroke-width=".9" stroke-dasharray="3 6"/>
+ <path d="M50 88Q202 88 246 75T382 74 501 80 706 74" stroke-opacity=".45"/>
+ <circle cx="50" cy="74" r="6" fill="#bf542f"/><circle cx="708" cy="74" r="6" fill="#bf542f"/>
+ <g class="parcel"><use href="#tin" x="138" y="54"/><use href="#tin" x="201" y="54"/><use href="#tin" x="264" y="54"/></g>
+</svg><span>西安</span><span>南京</span></div>
   <div class="chat">
     <div class="t">2026-06-17 · 西安</div>
     <div class="me">我：这是学校今天刚出炉的绿豆糕，往南京寄 3 盒去[社会社会]</div>
@@ -424,30 +496,225 @@
   <blockquote class="gold">凝结核是这样工作的：一块微小的晶体落进过饱和的溶液，之后所有的生长，都从它开始。<br>对他来说，那块晶体落下的地方，叫南京。</blockquote>
 </section>
 
+
+</main>
+<footer>
 <div class="fin rv">
   本文全部引文出自真实聊天档案、朋友圈导出与得到笔记（南京相关记录 53 条、黑客松 111 条、李栋 19 条、周杭 15 条、行知 5 条、巴别兽 3 条），未作改写；错字与表情保留原样。<br>
   解读部分为叙述者基于档案的推断，存疑处以原文为准。<br>
   LX ARCHIVE · 城市卷第一篇 · 2026-07-06 整理
 </div>
 
-</div>
+
+<div class="credits"><a href="#top">回到开头 <svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V3M5 10l7-7 7 7"/></svg></a><a href="https://maniforld.com/writing/">全部文章 <svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h20M15 5l7 7-7 7"/></svg></a></div>
+</footer>
 <script>
-  // 生成雨丝
-  const rain = document.getElementById('rain');
-  for (let i = 0; i < 46; i++) {
-    const d = document.createElement('i');
-    d.style.left = Math.random() * 100 + 'vw';
-    d.style.animationDuration = (0.9 + Math.random() * 1.4) + 's';
-    d.style.animationDelay = (Math.random() * 3) + 's';
-    d.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
-    d.style.height = (7 + Math.random() * 9) + 'vh';
-    rain.appendChild(d);
+/* No replacement of the essay: the rain, train, and reflected light are
+   composited in the margins of reading and run only while visible. */
+(() => {
+  'use strict';
+  const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+  const root=document.documentElement, btn=$('#still');
+  const pref=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(v,min=0,max=1)=>Math.min(max,Math.max(min,v));
+  const PI=Math.PI, TAU=PI*2;
+  const ease=t=>.5-.5*Math.cos(PI*clamp(t));
+  let seed=0x725024, motion=!pref.matches, frame=0, update=0, time=0, tail=0;
+  const rnd=()=>((seed=1664525*seed+1013904223>>>0)/4294967296);
+  const chapters=all('main section'), meter=$('.meter'), counter=$('#count');
+  const events=[
+    ['.nucleus','--seed',.93,.37],['.lake','--sun',.99,.43],
+    ['.return','--sent',.86,.28],...all('.rainpoem').map(el=>[el,'--verse',.87,.32]),
+    ...all('.cut').map(el=>[el,'--cut',.95,.49])
+  ].map(([s,v,a,b])=>[typeof s==='string'?$(s):s,v,a,b]);
+  function sync(){
+    update=0;
+    const vh=innerHeight, marks=chapters.map(el=>el.getBoundingClientRect());
+    const ranges=events.map(([el])=>el.getBoundingClientRect());
+    const p=clamp((vh*.38-marks[0].top)/Math.max(1,marks.at(-1).bottom-marks[0].top-vh*.35));
+    const no=String(Math.max(1,marks.filter(r=>r.top<vh*.41).length)).padStart(2,'0');
+    if(counter.textContent!==no)counter.textContent=no;
+    meter.style.setProperty('--read',p.toFixed(4));
+    events.forEach(([el,v,a,b],i)=>{
+      const r=ranges[i],t=ease((a*vh-r.top-r.height*.2)/((a-b)*vh));
+      el.style.setProperty(v,motion?t.toFixed(4):'1');
+    });
   }
-  // 滚动显现
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.08 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  const queue=()=>{if(!update)update=requestAnimationFrame(sync)};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue,{passive:true});
+  addEventListener('pageshow',queue);
+  document.fonts?.ready.then(queue);
+  sync();
+  function radial(c,x,y,r,inside,outside='rgba(255,216,123,0)'){
+    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,inside);g.addColorStop(1,outside);
+    c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function ring(c,x,y,r,ratio,alpha,tint){
+    if(r<.02||alpha<.005)return;
+    c.beginPath();c.ellipse(x,y,r,r*ratio,0,0,TAU);c.strokeStyle='rgba('+tint+','+alpha+')';c.stroke();
+  }
+  function paper(element){
+    const img=element.querySelector('img'),canvas=element.querySelector('canvas'),c=canvas.getContext('2d');
+    if(!c)return;
+    const kind=[...element.classList][1],rain=kind==='street'||kind==='forest',lake=kind==='lake',train=kind==='train';
+    const s={el:element,c,canvas,kind,visible:false,w:0,h:0,waves:[],light:null,parts:[]};
+    function size(){
+      const r=element.getBoundingClientRect(), w=r.width,h=r.height;
+      if(!w||!h)return;
+      const d=Math.min(devicePixelRatio||1,1.7,Math.sqrt(1800000/(w*h)));
+      if(s.w===w&&s.h===h&&s.d===d)return;
+      s.w=w;s.h=h;s.d=d;
+      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);
+      const aw=Number(img.getAttribute('width')),ah=Number(img.getAttribute('height'));
+      const scale=Math.max(w/aw,h/ah),pos=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)*.01);
+      s.x=u=>u*scale*aw+(w-aw*scale)*pos[0];s.y=v=>v*scale*ah+(h-ah*scale)*pos[1];
+      s.parts=Array.from({length:rain?Math.round(clamp(.00021*w*h,70,320)):lake?165:54},()=>({
+        x:rnd(),y:rnd(),z:rnd(),l:rnd(),speed:rnd(),phase:rnd()*TAU
+      }));
+    }
+    s.size=size;
+    function touch(x,y){
+      if(!motion)return;
+      s.waves.push({x,y,t:time});if(s.waves.length>5)s.waves.shift();
+      s.light={x,y,t:time};
+      if(!s.visible){s.visible=true;size();start();}
+    }
+    s.press=e=>{
+      if(!motion||e.isPrimary===false||e.target.closest('a,button')||e.button!==0)return;
+      const b=element.getBoundingClientRect();touch(e.clientX-b.x,e.clientY-b.y);
+    };
+    const area=kind==='street'?$('.cover'):element;
+    area.addEventListener('pointerdown',s.press,{passive:true});
+    area.addEventListener('pointermove',e=>{
+      if(!motion||e.pointerType!=='mouse')return;
+      const r=element.getBoundingClientRect();s.light={x:e.clientX-r.x,y:e.clientY-r.y,t:time};
+    },{passive:true});
+    element.addEventListener('keydown',e=>{
+      if(!motion||(e.key!=='Enter'&&e.key!==' '))return;
+      e.preventDefault();touch(waterX(),waterY());
+    });
+    function waterX(){return lake?.65*s.w:train?.7*s.w:.56*s.w}
+    function waterY(){return lake?.71*s.h:train?.37*s.h:.84*s.h}
+    s.paint=function(t){
+      const {w,h,x,y,parts}=s;
+      if(!w||!h)return;
+      c.clearRect(0,0,w,h);
+      c.lineWidth=.8;c.lineCap='round';
+      if(rain){
+        const night=kind==='street',tx=x(night?.74:.716),ty=y(night?.38:.46);
+        const cone=night?clamp(w*.098,55,140):clamp(w*.055,28,64);
+        const glow=.14+.04*Math.sin(t*1.076)+.022*Math.sin(t*1.558);
+        c.globalCompositeOperation='screen';
+        radial(c,tx,ty,cone,'rgba(255,169,67,'+glow+')');
+        for(const p of parts){
+          const z=.28+.72*p.z;
+          const by=(((p.y+t*(.29+p.speed*.32)*z)%1)*1.14-.1)*h;
+          const bx=(p.x*1.14-.07)*w+.019*(h-by)*z+Math.sin(p.phase+t*.91)*z*1.8;
+          const len=(4+17*p.l)*z;
+          const lit=Math.max(0,1-Math.abs(tx-bx)/(cone+Math.max(0,by-ty)*.38))*clamp((by-ty+cone)/cone);
+          c.beginPath();c.moveTo(bx,by);c.lineTo(bx+.055*len,by-len);
+          c.lineWidth=.38+z*.6;c.strokeStyle='rgba('+(lit>.2?'252,210,137':'198,219,223')+','+((.05+.22*p.z+.28*lit)*(night?1:.73))+')';c.stroke();
+          if(p.l>.75){
+            const n=(p.z*31+t*.58)%1;
+            ring(c,p.x*w,h*(.84+.16*p.speed),n*(13+15*p.y),.19,.35*(1-n)*(night?1:.6),'255,220,157');
+          }
+        }
+        c.globalCompositeOperation='source-over';
+      } else if(train){
+        c.globalCompositeOperation='screen';
+        for(const p of parts){
+          const fx=(p.x+t*(.16+p.speed*.18))%1,xx=x(.25+fx*.69),yy=y(.48+.23*p.y);
+          const alpha=.53*Math.sin(fx*PI)**4, len=(8+36*p.z)*w/1000;
+          c.strokeStyle='rgba(238,161,74,'+alpha+')';c.lineWidth=.4+p.z;
+          c.beginPath();c.moveTo(xx,yy);c.lineTo(xx+len,yy+len*.03);c.stroke();
+          if(p.l>.62){
+            const k=(p.l*8+t*(.045+p.speed*.045))%1,rx=x(.33+p.x*.59),ry=y(k*.6+.04);
+            c.fillStyle='rgba(255,231,177,'+(.46*Math.sin(k*PI))+')';
+            c.beginPath();c.ellipse(rx,ry,.5+p.z,1.6+p.z,.14,0,TAU);c.fill();
+          }
+        }
+        c.globalCompositeOperation='source-over';
+      } else if(lake){
+        c.globalCompositeOperation='screen';
+        for(const p of parts){
+          const xx=x(.712+(p.x-.5)*(.21+.19*p.y)+.007*Math.sin(t*.5+p.phase)),yy=y(.49+p.y*.48+.004*Math.cos(t*.74+p.phase));
+          const shine=(.5+.5*Math.cos(p.phase+t*(.96+p.speed*1.4)))**4;
+          c.fillStyle='rgba(255,240,190,'+(.83*shine)+')';
+          c.beginPath();c.ellipse(xx,yy,(1+5*p.y)*(.61+p.l),.4+p.y*.8,0,0,TAU);c.fill();
+        }
+        c.globalCompositeOperation='source-over';
+      }
+      c.lineWidth=1;
+      if(s.light){
+        const life=clamp(1-(t-s.light.t)/1.35);
+        if(life){c.globalCompositeOperation='screen';
+          radial(c,s.light.x,s.light.y,Math.min(w,h)*.26,'rgba(255,213,116,'+(.22*life)+')');
+          c.globalCompositeOperation='source-over';
+        }else s.light=null;
+      }
+      s.waves=s.waves.filter(e=>t-e.t<2.2);
+      for(const e of s.waves){
+        for(let i=0;i<3;i++){
+          const phase=clamp((t-e.t-i*.17)/1.65),alpha=.85*(1-phase)**1.8;
+          const radius=clamp(w*.145,56,140)*Math.sqrt(phase);
+          if(!phase)continue;
+          ring(c,e.x,e.y+1,radius,train?.82:.34,alpha*.59,'32,68,66');
+          ring(c,e.x,e.y,radius,train?.82:.34,alpha,'255,232,175');
+        }
+      }
+    };
+    return s;
+  }
+  const scenes=all('.illustration').map(paper).filter(Boolean);
+  function tick(now){
+    frame=0;if(!motion||document.hidden)return;
+    const live=scenes.filter(s=>s.visible);
+    if(!live.length)return;
+    if(now-tail>=32){
+      time+=Math.min(65,now-tail)/1000;tail=now;live.forEach(s=>s.paint(time));
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(!motion||frame||document.hidden||!scenes.some(s=>s.visible))return;
+    tail=performance.now()-35;frame=requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(changes=>{
+      for(const v of changes){
+        const s=scenes.find(k=>k.el===v.target);if(!s)continue;
+        s.visible=v.isIntersecting;if(s.visible){s.size();start()}
+      }
+    });
+    scenes.forEach(s=>io.observe(s.el));
+  }else{
+    const onscreen=()=>{scenes.forEach(s=>{const r=s.el.getBoundingClientRect();s.visible=r.bottom>0&&r.top<innerHeight;if(s.visible)s.size()});start()};
+    addEventListener('scroll',onscreen,{passive:true});onscreen();
+  }
+  if('ResizeObserver' in window){
+    const ro=new ResizeObserver(entries=>entries.forEach(e=>{const s=scenes.find(k=>k.el===e.target);if(s?.visible)s.size()}));
+    scenes.forEach(s=>ro.observe(s.el));
+  }
+  addEventListener('resize',()=>scenes.forEach(s=>{if(s.visible)s.size()}),{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
+  function mode(active){
+    motion=active;root.toggleAttribute('data-still',!motion);
+    btn.hidden=false;btn.setAttribute('aria-pressed',String(!motion));
+    btn.querySelector('span').textContent=motion?'静景':'动景';
+    btn.setAttribute('aria-label','静景模式');btn.title=motion?'切换为静景':'恢复画中动效';
+    for(const s of scenes){
+      if(motion){s.el.tabIndex=0;s.el.setAttribute('role','button');s.el.setAttribute('aria-label',s.el.querySelector('img').alt+' 轻点让光影泛起涟漪。')}
+      else{s.el.removeAttribute('role');s.el.removeAttribute('aria-label');s.el.removeAttribute('tabindex');s.waves=[];s.light=null}
+    }
+    queue();if(motion)start();else{cancelAnimationFrame(frame);frame=0}
+  }
+  btn.addEventListener('click',()=>mode(!motion));
+  const follow=e=>mode(!e.matches);
+  pref.addEventListener?pref.addEventListener('change',follow):pref.addListener(follow);
+  mode(motion);
+})();
+
 </script>
 </body>
 </html>
